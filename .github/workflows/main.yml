@@ -53,8 +53,13 @@ jobs:
           cat $pkgdir/addpkg >> .config
           make -j4 V=s
           cd ..
-          mkdir downloads
-          cp $(find $(pwd)/wrtsdk/bin/ -wholename *cusrepo/*.ipk -o -wholename *cusrepo/*.apk) downloads/
+          grep -E 'asterisk' .config || echo "WARNING: no asterisk in .config"
+          make -j4 V=s
+          cd ..
+          mkdir -p downloads
+          find $(pwd)/wrtsdk/bin -type f \( -name '*.ipk' -o -name '*.apk' \) -print
+          find $(pwd)/wrtsdk/bin -type f \( -name '*.ipk' -o -name '*.apk' \) -exec cp {} downloads/ \;
+          ls -la downloads/
       - name: Upload Artifact GitHub Action
         uses: actions/upload-artifact@v4
         with: 
