@@ -10,6 +10,7 @@ on:
         type: choice
         description: Choose Asterisk version - make sure it corresponds with Openwrt version chosen
         options: 
+        - $GITHUB_WORKSPACE/openwrt/urlmakefile/current/Ast23
         - $GITHUB_WORKSPACE/openwrt/urlmakefile/current/Ast20
         - $GITHUB_WORKSPACE/openwrt/urlmakefile/current/Ast18
         - $GITHUB_WORKSPACE/openwrt/urlmakefile/current/ast16 
@@ -53,7 +54,7 @@ jobs:
           make -j4 V=s
           cd ..
           mkdir downloads
-          cp $(find $(pwd)/wrtsdk/bin/ -wholename *cusrepo/*.ipk) downloads/
+          cp $(find $(pwd)/wrtsdk/bin/ -wholename *cusrepo/*.ipk -o -wholename *cusrepo/*.apk) downloads/
       - name: Upload Artifact GitHub Action
         uses: actions/upload-artifact@v4
         with: 
