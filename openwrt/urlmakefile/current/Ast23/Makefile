@@ -44,7 +44,7 @@ endef
 CONFIGURE_ARGS+= \
 	--with-asterisk=$(STAGING_DIR)/usr/include \
 		--with-astversion=23 \
-		--with-iconv=$(ICONV_PREFIX)/include
+		--with-iconv=$(STAGING_DIR)/usr/include
 
 MAKE_FLAGS+=LD="$(TARGET_CC)"
 
