@@ -9,6 +9,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=asterisk-chan-quectel
 PKG_VERSION:=1.0
+PKG_BUILD_DIR:=$(BUILD_DIR)/asterisk-chan-quectel-master
 PKG_RELEASE:=1
 
 PKG_SOURCE:=master.zip
