@@ -55,6 +55,7 @@ jobs:
           sed -i -E 's/^ +/\t/' package/cusrepo/asterisk-chan-quectel/Makefile
           make defconfig
           grep -E 'asterisk' .config || echo "WARNING: no asterisk in .config"
+          find $(pwd)/staging_dir -name iconv.h
           make -j4 V=s
           cd ..
           mkdir -p downloads
