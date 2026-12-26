@@ -44,7 +44,7 @@ endef
 CONFIGURE_ARGS+= \
 	--with-asterisk=$(STAGING_DIR)/usr/include \
 		--with-astversion=23 \
-		--with-iconv=$(STAGING_DIR)/usr/include
+		--with-iconv=$(shell for d in $(TOOLCHAIN_DIR)/include $(TOOLCHAIN_DIR)/usr/include; do [ -f "$$d/iconv.h" ] && echo "$$d" && break; done)
 
 MAKE_FLAGS+=LD="$(TARGET_CC)"
 
