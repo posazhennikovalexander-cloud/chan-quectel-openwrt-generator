@@ -38,7 +38,7 @@ jobs:
           sudo apt install -y libncurses5-dev libncursesw5-dev zlib1g-dev gawk gettext libssl-dev xsltproc rsync unzip python-is-python3
           wget -q ${{ github.event.inputs.sdkurl }}
           tar ${{ env.zsad }} -xf $(basename ${{ github.event.inputs.sdkurl }})
-          mv $(basename ${{ github.event.inputs.sdkurl }} ${{ env.exten }}) wrtsdk          
+          mv $(basename ${{ github.event.inputs.sdkurl }} ${{ env.exten }}) wrtsdk
           echo "src-link cusrepo ${{ github.event.inputs.astversion }}" > wrtsdk/feeds.conf
           export pkgdir=${{ github.event.inputs.astversion }}
           cd wrtsdk
@@ -51,8 +51,6 @@ jobs:
           sed -z -i 's/default y/default n/' Config.in
           make defconfig
           cat $pkgdir/addpkg >> .config
-          make -j4 V=s
-          cd ..
           grep -E 'asterisk' .config || echo "WARNING: no asterisk in .config"
           make -j4 V=s
           cd ..
