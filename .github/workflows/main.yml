@@ -39,18 +39,21 @@ jobs:
           wget -q ${{ github.event.inputs.sdkurl }}
           tar ${{ env.zsad }} -xf $(basename ${{ github.event.inputs.sdkurl }})
           mv $(basename ${{ github.event.inputs.sdkurl }} ${{ env.exten }}) wrtsdk
-          echo "src-link cusrepo ${{ github.event.inputs.astversion }}" > wrtsdk/feeds.conf
           export pkgdir=${{ github.event.inputs.astversion }}
           cd wrtsdk
-          sed -E '\`luci|routing|freifunk`d' feeds.conf.default >> feeds.conf
+          sed -E '\`luci|routing|freifunk`d' feeds.conf.default > feeds.conf
           ./scripts/feeds update -a
-          ./scripts/feeds install asterisk-chan-quectel
+          ./scripts/feeds install asterisk
           sed -z -i 's/default ALL/default n/' Config.in
           sed -z -i 's/default ALL/default n/' Config.in
           sed -z -i 's/default y/default n/' Config.in
           sed -z -i 's/default y/default n/' Config.in
           make defconfig
           cat $pkgdir/addpkg >> .config
+          mkdir -p package/cusrepo/asterisk-chan-quectel
+          cp $pkgdir/Makefile package/cusrepo/asterisk-chan-quectel/Makefile
+          sed -i -E 's/^ +/\t/' package/cusrepo/asterisk-chan-quectel/Makefile
+          make defconfig
           grep -E 'asterisk' .config || echo "WARNING: no asterisk in .config"
           make -j4 V=s
           cd ..
